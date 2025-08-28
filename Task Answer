@@ -1,0 +1,19 @@
+Explain the difference between primitive types and reference types in JavaScript?
+ans:
+Primitive types stores the values directly and each variable has it's own copy while the refrences types is stored as refrences where variables point to the same object.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Compare the two methods of creating a new function in JavaScript: Function Declaration and Function Expression. Discuss the differences between them in terms of hoisting 
+and provide examples for each.
+ans:
+Function declaration can call it in any place in the code while the function expression must be called after being defined.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Research the concept of "Pure Function" and then respond to the following: Under what conditions can a function be classified as a pure function?
+ans:
+The pure function when i give it same input every time must give the same output and doesn't modify any variables or objects or array outside it.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Write down the array methods that you have studied and classify them to destructive and not destructive.
+ans:
+Destructive : Any method that change in the original array ( push , pop , shift , unshift , splice , sort , reverse )
+not destructive : Any metod that return a new array ( slice , map , join , concat , filter)
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
