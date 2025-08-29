@@ -16,4 +16,81 @@ ans:
 Destructive : Any method that change in the original array ( push , pop , shift , unshift , splice , sort , reverse )
 not destructive : Any metod that return a new array ( slice , map , join , concat , filter)
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Create a basic inventory management system in JavaScript.
+ans:
+
+'use strict';
+
+function createItems(name, category, price, stock) {
+    return {
+        name: name || "Unknown Item",
+        category: category || "General",
+        price: price || 0,
+        stock: stock || 0,
+
+
+        updateStock(newStock) {
+            this.stock = newStock || this.stock;
+        },
+
+
+        applyDiscount(discount) {
+            if (discount > 0 && discount < 1) {
+                this.price = this.price - (this.price * discount)
+            }
+        }
+    };
+}
+
+const inventory = {
+    items: [],
+
+    addItem(item) {
+        this.items.push(item);
+    },
+
+    removeItem(itemName) {
+        this.items = this.items.filter(i => i.item !== itemName);
+    },
+
+    getItem(itemName) {
+        return this.items.find(i => i.items === itemName);
+
+    },
+    filterItems(predicate) {
+        return this.items.filter(predicate);
+    }
+
+
+};
+
+
+//Examples on the code...
+
+let item1 = createItems("Laptop", "Electronics", 1000, 5);
+let item2 = createItems("Shirt", "Clothing", 50, 20);
+let item3 = createItems("Phone", "Electronics", 500, 10);
+
+inventory.addItem(item1);
+inventory.addItem(item2);
+inventory.addItem(item3);
+
+console.log("Current Inventory:", inventory.items);
+
+
+item1.updateStock(6);
+console.log(item1.stock);
+
+item2.applyDiscount(0.2);
+
+
+let electronics = inventory.filterItems(i => i.category === "Electronics");
+console.log("Electronics Only:", electronics);
+
+let lowStock = inventory.filterItems(i => i.stock < 10);
+console.log("Low Stock Items:", lowStock);
+
+
+inventory.removeItem("Phone");
+
 
